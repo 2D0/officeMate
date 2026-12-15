@@ -1,0 +1,5 @@
+# Windows/Mac 팀원 간 줄바꿈 차이로 생기는 불필요한 diff 방지
+* text=auto
+mvnw text eol=lf
+*.sh text eol=lf
+*.cmd text eol=crlf

@@ -1,0 +1,31 @@
+# 환경변수 / 비밀 정보
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Backend (Maven / Gradle)
+target/
+build/
+.gradle/
+!**/src/main/**/build/
+!**/src/test/**/build/
+HELP.md
+
+# Frontend
+node_modules/
+dist/
+.next/
+*.local
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/

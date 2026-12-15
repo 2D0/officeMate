@@ -1,0 +1,29 @@
+name: PR Title
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions: {}
+
+jobs:
+  pr-title:
+    name: pr-title
+    runs-on: ubuntu-latest
+    steps:
+      - name: PR 제목이 커밋 규칙을 따르는지 검사
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          # 범위 (be) 등은 생략 가능 (강사님 가이드 예시: "feat: 문서 업로드 API")
+          pattern='^(feat|fix|refactor|docs|test|chore|style)(\((be|fe|ai|docs|infra)\))?: .+'
+          if printf '%s' "$TITLE" | grep -Eq "$pattern"; then
+            echo "✅ PR 제목 형식이 올바릅니다: $TITLE"
+          else
+            echo "❌ PR 제목 형식이 올바르지 않습니다: $TITLE"
+            echo "   '타입(범위): 내용' 또는 '타입: 내용' 형식으로 작성해 주세요. (콜론 뒤 한 칸 띄우기)"
+            echo "   타입: feat, fix, refactor, docs, test, chore, style"
+            echo "   범위(선택): be, fe, ai, docs, infra"
+            echo "   예) feat(be): 휴가 신청 API 구현"
+            exit 1
+          fi
