@@ -1,0 +1,71 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "react", "import", "unicorn", "oxc", "node"],
+  "jsPlugins": ["./lint/code-rules.js", "./lint/ui-rules.js"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error"
+  },
+  "ignorePatterns": ["dist/**"],
+  "rules": {
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/consistent-type-assertions": [
+      "error",
+      {
+        "assertionStyle": "never"
+      }
+    ],
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": ["./*", "../*"],
+            "message": "상대 경로 대신 @/ 경로로 가져온다."
+          }
+        ]
+      }
+    ],
+    "import/extensions": [
+      "error",
+      "never",
+      {
+        "json": "always",
+        "css": "always",
+        "svg": "always"
+      }
+    ],
+    "no-nested-ternary": "error",
+    "max-params": [
+      "error",
+      {
+        "max": 3
+      }
+    ],
+    "oxc/no-accumulating-spread": "error",
+    "typescript/no-inferrable-types": "error",
+    "react/react-in-jsx-scope": "off",
+    "import/no-unassigned-import": [
+      "error",
+      {
+        "allow": ["**/*.css"]
+      }
+    ],
+    "node/no-process-env": "error",
+    "code/no-comments": "error",
+    "code/no-return-type": "error",
+    "code/no-initialized-variable-type": "error",
+    "code/no-intersection-type": "error",
+    "code/zod-namespace-import": "error",
+    "ui/token-classes": "error"
+  },
+  "overrides": [
+    {
+      "files": ["lint/**"],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ]
+}

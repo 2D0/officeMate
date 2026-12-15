@@ -1,0 +1,5 @@
+{
+  "printWidth": 160,
+  "ignorePatterns": ["dist/**", "src/styles/index.css"],
+  "sortImports": true
+}
